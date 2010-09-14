@@ -1,6 +1,6 @@
 __Компонент новости__
-**/library/Soulex/Components/News/NewsModel.php** - класс, расширяющий функционал Admin_Model_News. В будущем, возможно, не будет нужен.
-**/library/Soulex/Components/News/NewsService.php** - основной класс для управления новостями в системе.
+**Soulex_Components_News_NewsModel** - класс, расширяющий функционал Admin_Model_News. В будущем, возможно, не будет нужен.
+**Soulex_Components_News_NewsService** - основной класс для управления новостями в системе.
 
 
 **NewsService**
@@ -36,4 +36,42 @@ __public function delete($id);__
 
 __public function setOptions($options);__
 Устанавливает параметры (настройки) для объекта типа *Новости*.
+
+**Admin_Model_News** наследует поведение от **Admin_Model_Abstract**
+
+Имеет следующие поля:
+
+    protected $_id;
+    protected $_title;
+    protected $_short_description;
+    protected $_detail_description;
+    protected $_published;
+    protected $_created_at;
+    protected $_updated_at;
+    protected $_published_at;
+
+Для каждого поля существует свой setter/getter для удобного управления переменными класса. 
+
+**Методы Admin_Model_News**
+
+__public function save();__
+Сохраняет или изменяет текущий объект.
+Делегирует выполнение Мапперу класса.
+
+__public function find($id);__
+Ищет строку в хранилище по указанному идентификатору и возвращает объект в случае, если такая строка существует.
+Делегирует выполнение Мапперу класса.
+
+__public function fetchAll($where = null, $order = null, $limit = null, $offset = null);__
+Извлекает список всех новостей. Параметр $where управляет критериями поиска, $order задает сортировку при выборке, $limit ограничивает список требуемым количеством, $offset - задает смещение в списке.
+Делегирует выполнение Мапперу класса.
+
+__public function fetchPaginator($where, $order);__
+Возвращает Zend_Paginator_Adapter_DbSelect, который используется для построения постраничной навигации.
+Параметры $where и $order служает той же цели, что и одноименные параметры в методе __fetchAll()__.
+Делегирует выполнение Мапперу класса.
+
+__public function delete($id);__
+Удаляет строку из хранилища, используя идентификатор.
+Делегирует выполнение Мапперу класса.
 
