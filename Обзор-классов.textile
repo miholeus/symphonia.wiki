@@ -75,3 +75,19 @@ __public function delete($id);__
 Удаляет строку из хранилища, используя идентификатор.
 Делегирует выполнение Мапперу класса.
 
+**Admin_Model_NewsMapper** наследует поведение от **Admin_Model_DataMapper_Abstract**
+
+__public function save(Admin_Model_News $news);__
+Сохраняет или обновляет переданный объект в хранилище.
+
+__public function find($id, Admin_Model_News $news);__
+Ищет в хранилище строку с идентификатором $id и в случае успеха возвращает объект $news с набором значений из хранилища.
+
+__public function fetchAll($where = null, $order = null, $count = null, $offset = null);__
+Возвращает массив объектов типа *Новости*.
+
+__public function fetchPaginator($where, $order);__
+Извлекает их хранилища строки удовлетворяющие условиям поиска и возвращает объект *Zend_Paginator_Adapter_DbSelect* в соответствии с этими условиями.
+
+__public function delete($id);__
+Удаляет их хранилища строку с идентификатором $id.
