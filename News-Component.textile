@@ -1,0 +1,93 @@
+__Компонент новости__
+**Soulex_Components_News_NewsModel** - класс, расширяющий функционал Admin_Model_News. В будущем, возможно, не будет нужен.
+**Soulex_Components_News_NewsService** - основной класс для управления новостями в системе.
+
+
+**NewsService**
+
+
+В конструкторе класса создается *модель новостей*, которой можно передать список параметров.
+
+*Методы NewsService*
+
+ __public function fetchAll($where = null, $order = null, $limit = null, $offset = null);__
+Извлекает список всех новостей. Параметр $where управляет критериями поиска, $order задает сортировку при выборке, $limit ограничивает список требуемым количеством, $offset - задает смещение в списке.
+Делегирует вызов модели.
+
+__public function fetchPaginator($where = null, $order = null);__
+Возвращает Zend_Paginator_Adapter_DbSelect, который используется для построения постраничной навигации.
+Параметры $where и $order служает той же цели, что и одноименные параметры в методе __fetchAll()__.
+Делегирует вызов модели.
+
+__public function findById($id);__
+Ищет в хранилище строку по идентификатору $id и возвращает объект типа *Новости*.
+Делегирует вызов модели.
+
+__public function save();__
+Сохраняет или обновляет информацию об объекте.
+Делегирует вызов модели.
+
+__public function deleteBulk(array $ids);__
+Массовое удаление новостей, используя их идентификаторы. Вызывает метод __delete()__.
+
+__public function delete($id);__
+Удаляет строку из хранилища, используя идентификатор.
+Делегирует вызов модели.
+
+__public function setOptions($options);__
+Устанавливает параметры (настройки) для объекта типа *Новости*.
+
+**Admin_Model_News** наследует поведение от **Admin_Model_Abstract**
+
+Имеет следующие поля:
+
+    protected $_id;
+    protected $_title;
+    protected $_short_description;
+    protected $_detail_description;
+    protected $_published;
+    protected $_created_at;
+    protected $_updated_at;
+    protected $_published_at;
+
+Для каждого поля существует свой setter/getter для удобного управления переменными класса. 
+
+**Методы Admin_Model_News**
+
+__public function save();__
+Сохраняет или изменяет текущий объект.
+Делегирует выполнение Мапперу класса.
+
+__public function find($id);__
+Ищет строку в хранилище по указанному идентификатору и возвращает объект в случае, если такая строка существует.
+Делегирует выполнение Мапперу класса.
+
+__public function fetchAll($where = null, $order = null, $limit = null, $offset = null);__
+Извлекает список всех новостей. Параметр $where управляет критериями поиска, $order задает сортировку при выборке, $limit ограничивает список требуемым количеством, $offset - задает смещение в списке.
+Делегирует выполнение Мапперу класса.
+
+__public function fetchPaginator($where, $order);__
+Возвращает Zend_Paginator_Adapter_DbSelect, который используется для построения постраничной навигации.
+Параметры $where и $order служает той же цели, что и одноименные параметры в методе __fetchAll()__.
+Делегирует выполнение Мапперу класса.
+
+__public function delete($id);__
+Удаляет строку из хранилища, используя идентификатор.
+Делегирует выполнение Мапперу класса.
+
+**Admin_Model_NewsMapper** наследует поведение от **Admin_Model_DataMapper_Abstract**
+
+__public function save(Admin_Model_News $news);__
+Сохраняет или обновляет переданный объект в хранилище.
+
+__public function find($id, Admin_Model_News $news);__
+Ищет в хранилище строку с идентификатором $id и в случае успеха возвращает объект $news с набором значений из хранилища.
+
+__public function fetchAll($where = null, $order = null, $count = null, $offset = null);__
+Возвращает массив объектов типа *Новости*.
+
+__public function fetchPaginator($where, $order);__
+Извлекает их хранилища строки удовлетворяющие условиям поиска и возвращает объект *Zend_Paginator_Adapter_DbSelect* в соответствии с этими условиями.
+
+__public function delete($id);__
+Удаляет их хранилища строку с идентификатором $id.
